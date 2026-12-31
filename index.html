@@ -206,7 +206,7 @@ var sh=document.createElement('button');sh.type='button';sh.className='sbtn li';
 
 <style>
 /* Mobile overlap/clipping fixes */
-.card,.stats>*{min-width:0}
+.card,.stats>*{min-width:0}.job .tag,.tags .tag{display:inline-block;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:break-word;line-height:1.5}
 @media(max-width:560px){
 .stats{grid-template-columns:1fr 1fr;gap:12px}
 .stat{padding:18px 14px}
@@ -220,7 +220,7 @@ footer{padding-bottom:130px}
 .dock a,.dock button{width:44px;height:44px;flex:none}
 #chatFab{right:12px;bottom:86px;width:52px;height:52px;font-size:1.35rem;z-index:61}
 #chatBox{right:10px;left:10px;bottom:148px;max-height:calc(100svh - 170px)}
-#toast{bottom:150px}
+#toast{bottom:150px}.job .tag{font-size:.78rem!important;padding:8px 12px!important;border-radius:16px;line-height:1.55}.job{padding:20px 16px}
 }
 @media(max-width:380px){.stat b{font-size:.95rem}.stat{padding:16px 12px}}
 </style>
