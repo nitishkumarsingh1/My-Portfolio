@@ -116,12 +116,12 @@ g.innerHTML=
 '<a class="sbtn mail" href="mailto:singhnitishkumar010@gmail.com">✉️ Email Me<small>singhnitishkumar010@gmail.com</small></a>'+
 '<a class="sbtn li" href="https://www.linkedin.com/in/nitishkumarsingh010" target="_blank" rel="noopener">💼 LinkedIn<small>linkedin.com/in/nitishkumarsingh010</small></a>'+
 '<button class="sbtn call" type="button">📞 Call Me<small>+91 91137 45563 · Tap to call</small></button>'+
-'<button class="sbtn mail" type="button" id="copyMail">📋 Copy Email<small>One tap to copy</small></button>'+'<a class="sbtn mail" href="mailto:contactnitishkumarsingh@gmail.com">✉️ Alternate Email<small>contactnitishkumarsingh@gmail.com</small></a>'+'<a class="sbtn call" href="https://wa.me/919113745563" target="_blank" rel="noopener">💬 WhatsApp<small>+91 91137 45563 · Chat now</small></a>';
+''+'<a class="sbtn mail" href="mailto:contactnitishkumarsingh@gmail.com">✉️ Alternate Email<small>contactnitishkumarsingh@gmail.com</small></a>'+'<a class="sbtn call" href="https://wa.me/919113745563" target="_blank" rel="noopener">💬 WhatsApp<small>+91 91137 45563 · Chat now</small></a>';
 card.appendChild(g);
 g.querySelector('.ig').onclick=function(){LINKS.instagram?open(LINKS.instagram,'_blank'):soon('Instagram');};
 g.querySelector('.yt').onclick=function(){LINKS.youtube?open(LINKS.youtube,'_blank'):soon('YouTube');};
 g.querySelector('.call').onclick=function(){LINKS.phone?location.href='tel:'+LINKS.phone:soon('Call');};
-g.querySelector('#copyMail').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText('singhnitishkumar010@gmail.com');show('Email copied: singhnitishkumar010@gmail.com');};}
+ }
 var dock=document.createElement('div');dock.className='dock';dock.setAttribute('aria-label','Quick contact');
 dock.innerHTML='<button type="button" aria-label="Instagram">📸</button><button type="button" aria-label="YouTube">▶️</button><a href="mailto:singhnitishkumar010@gmail.com" aria-label="Email">✉️</a><a href="https://www.linkedin.com/in/nitishkumarsingh010" target="_blank" rel="noopener" aria-label="LinkedIn">💼</a><button type="button" aria-label="Call">📞</button><a href="#top" aria-label="Back to top">↑</a>';
 document.body.appendChild(dock);var db=dock.querySelectorAll('button');
@@ -198,8 +198,8 @@ var s=document.createElement('button');s.type='button';s.className='btn btn2';s.
 var grid=document.querySelector('#contact .socials');
 if(grid){
 var cr=document.createElement('a');cr.className='sbtn call';cr.href=RESUME;cr.setAttribute('download','Nitish-Kumar-Singh-Resume.pdf');cr.innerHTML='📄 Download Resume<small>Nitish-Kumar-Singh-Resume.pdf</small>';grid.appendChild(cr);
-var cp=document.createElement('button');cp.type='button';cp.className='sbtn mail';cp.innerHTML='📋 Copy Phone<small>+91 91137 45563</small>';cp.onclick=function(){copy('+919113745563','+91 9113745563',cp);};grid.appendChild(cp);
-var ce=document.createElement('button');ce.type='button';ce.className='sbtn mail';ce.innerHTML='📋 Copy Email<small>singhnitishkumar010@gmail.com</small>';ce.onclick=function(){copy('singhnitishkumar010@gmail.com','singhnitishkumar010@gmail.com',ce);};grid.appendChild(ce);
+ 
+ 
 var sh=document.createElement('button');sh.type='button';sh.className='sbtn li';sh.innerHTML='🔗 Share Portfolio<small>Share this site</small>';sh.onclick=function(){share(sh);};grid.appendChild(sh);}
 })();
 </script>
