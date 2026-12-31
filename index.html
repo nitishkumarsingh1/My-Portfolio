@@ -203,5 +203,26 @@ var ce=document.createElement('button');ce.type='button';ce.className='sbtn mail
 var sh=document.createElement('button');sh.type='button';sh.className='sbtn li';sh.innerHTML='🔗 Share Portfolio<small>Share this site</small>';sh.onclick=function(){share(sh);};grid.appendChild(sh);}
 })();
 </script>
+
+<style>
+/* Mobile overlap/clipping fixes */
+.card,.stats>*{min-width:0}
+@media(max-width:560px){
+.stats{grid-template-columns:1fr 1fr;gap:12px}
+.stat{padding:18px 14px}
+.stat b{font-size:1.02rem;line-height:1.3;overflow-wrap:break-word;word-break:break-word;hyphens:auto}
+.stat span{font-size:.78rem;line-height:1.5;overflow-wrap:break-word}
+body{padding-bottom:104px}
+section{padding-bottom:120px}
+.hero{padding-bottom:120px}
+footer{padding-bottom:130px}
+.dock{bottom:max(10px,env(safe-area-inset-bottom));max-width:calc(100vw - 14px);gap:4px;padding:7px;z-index:60}
+.dock a,.dock button{width:44px;height:44px;flex:none}
+#chatFab{right:12px;bottom:86px;width:52px;height:52px;font-size:1.35rem;z-index:61}
+#chatBox{right:10px;left:10px;bottom:148px;max-height:calc(100svh - 170px)}
+#toast{bottom:150px}
+}
+@media(max-width:380px){.stat b{font-size:.95rem}.stat{padding:16px 12px}}
+</style>
 </body>
 </html>
