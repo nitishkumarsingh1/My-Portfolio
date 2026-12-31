@@ -157,7 +157,7 @@ education:'Nitish holds a <b>BBA in Finance</b> from Marwari College, Ranchi (20
 location:'Nitish is based in <b>Bengaluru, Karnataka</b>. 📍',
 availability:'Nitish is available as an <b>immediate joiner</b> and open to opportunities in procurement, P2P operations and customer services. ⚡',
 contact:'You can reach Nitish at:<br>✉️ <a href="mailto:singhnitishkumar010@gmail.com">singhnitishkumar010@gmail.com</a><br>✉️ <a href="mailto:contactnitishkumarsingh@gmail.com">contactnitishkumarsingh@gmail.com</a><br>📞 <a href="tel:+919113745563">+91 91137 45563</a><br>💬 <a href="https://wa.me/919113745563" target="_blank" rel="noopener">WhatsApp</a> · 💼 <a href="https://www.linkedin.com/in/nitishkumarsingh010" target="_blank" rel="noopener">LinkedIn</a><br>📸 <a href="https://www.instagram.com/nitishkumrsingh" target="_blank" rel="noopener">Instagram</a> · ▶️ <a href="https://youtube.com/@nitishkumarsingh010" target="_blank" rel="noopener">YouTube</a>',
-resume:'Nitish\'s updated resume PDF is not uploaded to this site yet. Please email <a href="mailto:singhnitishkumar010@gmail.com">singhnitishkumar010@gmail.com</a> or message on <a href="https://wa.me/919113745563" target="_blank" rel="noopener">WhatsApp</a> and he will share it right away. 📄',
+resume:'Nitish\'s updated resume PDF is ready: <a href='./assets/nitish-kumar-singh-resume.pdf' download='Nitish-Kumar-Singh-Resume.pdf'>📄 Download Resume (PDF)</a>. You can also email <a href="mailto:singhnitishkumar010@gmail.com">singhnitishkumar010@gmail.com</a> or message on <a href="https://wa.me/919113745563" target="_blank" rel="noopener">WhatsApp</a> and he will share it right away. 📄',
 hi:'Hello! 👋 Ask me about Nitish\'s experience, skills, education, availability or contact details.'};
 function answer(q){q=q.toLowerCase();
 if(/resume|cv|download/.test(q))return A.resume;
@@ -174,6 +174,33 @@ form.addEventListener('submit',function(e){e.preventDefault();var v=input.value.
 function toggle(open){box.classList.toggle('open',open);fab.textContent=open?'✕':'💬';if(open&&!started){started=true;add("Hi, I'm Nitish's assistant. How can I help you? 😊",'bot');}if(open)input.focus();}
 fab.onclick=function(){toggle(!box.classList.contains('open'));};
 box.querySelector('.chatHead button').onclick=function(){toggle(false);};
+})();
+</script>
+
+<style>
+.openBadge{display:inline-flex;align-items:center;gap:8px;margin-left:10px;padding:7px 14px;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#052e16;background:linear-gradient(90deg,#22c55e,#00ffc8);box-shadow:0 0 22px rgba(34,197,94,.55);vertical-align:middle;animation:pulse 2s infinite}
+@media(max-width:560px){.openBadge{margin:10px 0 0}}
+.btn{cursor:pointer;font:inherit}
+</style>
+<script>
+(function(){
+var RESUME='./assets/nitish-kumar-singh-resume.pdf',URL='https://nitishkumarsingh1.github.io/My-Portfolio/';
+function toast(m){var t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);}
+function copy(txt,label,btn){function done(){toast('✓ Copied: '+label);if(btn){var o=btn.innerHTML;btn.innerHTML='✓ Copied';setTimeout(function(){btn.innerHTML=o;},1800);}}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(done);}else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}}
+function share(btn){var data={title:'Nitish Kumar Singh — Customer Services Specialist | Procurement & P2P Operations',text:'Check out Nitish Kumar Singh\'s portfolio — Customer Services Specialist, Procurement & P2P Operations, Bengaluru.',url:URL};
+if(navigator.share){navigator.share(data).catch(function(){});}else{copy(URL,'Portfolio link',btn);}}
+var pill=document.querySelector('.hero .pill');
+if(pill){var b=document.createElement('span');b.className='openBadge';b.textContent='🟢 Open to Work';pill.after(b);}
+var btns=document.querySelector('.hero .btns');
+if(btns){var r=document.createElement('a');r.className='btn btn1';r.href=RESUME;r.setAttribute('download','Nitish-Kumar-Singh-Resume.pdf');r.textContent='📄 Download Resume';btns.appendChild(r);
+var s=document.createElement('button');s.type='button';s.className='btn btn2';s.textContent='🔗 Share';s.onclick=function(){share(s);};btns.appendChild(s);}
+var grid=document.querySelector('#contact .socials');
+if(grid){
+var cr=document.createElement('a');cr.className='sbtn call';cr.href=RESUME;cr.setAttribute('download','Nitish-Kumar-Singh-Resume.pdf');cr.innerHTML='📄 Download Resume<small>Nitish-Kumar-Singh-Resume.pdf</small>';grid.appendChild(cr);
+var cp=document.createElement('button');cp.type='button';cp.className='sbtn mail';cp.innerHTML='📋 Copy Phone<small>+91 91137 45563</small>';cp.onclick=function(){copy('+919113745563','+91 9113745563',cp);};grid.appendChild(cp);
+var ce=document.createElement('button');ce.type='button';ce.className='sbtn mail';ce.innerHTML='📋 Copy Email<small>singhnitishkumar010@gmail.com</small>';ce.onclick=function(){copy('singhnitishkumar010@gmail.com','singhnitishkumar010@gmail.com',ce);};grid.appendChild(ce);
+var sh=document.createElement('button');sh.type='button';sh.className='sbtn li';sh.innerHTML='🔗 Share Portfolio<small>Share this site</small>';sh.onclick=function(){share(sh);};grid.appendChild(sh);}
 })();
 </script>
 </body>
