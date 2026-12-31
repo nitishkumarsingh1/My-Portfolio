@@ -131,5 +131,50 @@ db[2].onclick=function(){LINKS.phone?location.href='tel:'+LINKS.phone:soon('Call
 if(matchMedia('(hover:hover)').matches){document.querySelectorAll('.card').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(800px) rotateX('+(-y*5)+'deg) rotateY('+(x*5)+'deg) translateY(-4px)';});c.addEventListener('mouseleave',function(){c.style.transform='';});});}
 })();
 </script>
+
+<style>
+#chatFab{position:fixed;right:18px;bottom:96px;z-index:70;width:60px;height:60px;border-radius:50%;border:1px solid rgba(0,212,255,.6);background:linear-gradient(135deg,#00d4ff,#8b5cf6);color:#fff;font-size:1.6rem;cursor:pointer;box-shadow:0 14px 38px rgba(0,160,255,.45);transition:.25s}#chatFab:hover{transform:scale(1.1) rotate(-4deg)}
+#chatBox{position:fixed;right:18px;bottom:168px;z-index:70;width:min(360px,calc(100vw - 24px));max-height:min(560px,calc(100svh - 190px));display:none;flex-direction:column;border-radius:22px;overflow:hidden;background:rgba(8,12,28,.96);border:1px solid rgba(0,212,255,.45);backdrop-filter:blur(18px);box-shadow:0 28px 70px rgba(0,0,0,.65)}
+#chatBox.open{display:flex;animation:chatIn .3s ease}@keyframes chatIn{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.chatHead{padding:16px 18px;background:linear-gradient(90deg,rgba(0,212,255,.25),rgba(139,92,246,.3));display:flex;justify-content:space-between;align-items:center;font-family:"Space Grotesk",sans-serif;font-weight:700}.chatHead button{background:none;border:0;color:#fff;font-size:1.2rem;cursor:pointer;min-width:40px;min-height:40px}
+#chatMsgs{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;font-size:.92rem}.msg{max-width:88%;padding:10px 14px;border-radius:16px;line-height:1.5;word-break:break-word}.msg.bot{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-bottom-left-radius:4px;align-self:flex-start}.msg.me{background:linear-gradient(90deg,#00a8cc,#7c4dff);align-self:flex-end;border-bottom-right-radius:4px}.msg a{color:#7ee7ff;text-decoration:underline}
+.chatQuick{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}.chatQuick button{padding:8px 12px;min-height:40px;border-radius:999px;border:1px solid rgba(0,212,255,.5);background:rgba(0,212,255,.08);color:#c9f4ff;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}.chatQuick button:hover{background:rgba(0,212,255,.22)}
+.chatForm{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(255,255,255,.1)}.chatForm input{flex:1;min-width:0;padding:12px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:inherit}.chatForm button{width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,#00d4ff,#8b5cf6);color:#fff;font-size:1.1rem;cursor:pointer}
+@media(max-width:560px){#chatFab{right:14px;bottom:92px;width:56px;height:56px}#chatBox{right:12px;left:12px;width:auto;bottom:160px}}
+</style>
+<script>
+(function(){
+var fab=document.createElement('button');fab.id='chatFab';fab.type='button';fab.setAttribute('aria-label','Chat with Nitish assistant');fab.textContent='💬';document.body.appendChild(fab);
+var box=document.createElement('div');box.id='chatBox';box.setAttribute('role','dialog');box.setAttribute('aria-label','Chat assistant');
+box.innerHTML='<div class="chatHead"><span>🤖 Nitish\'s Assistant</span><button type="button" aria-label="Close chat">✕</button></div><div id="chatMsgs"></div><div class="chatQuick"></div><form class="chatForm"><input type="text" placeholder="Ask about experience, skills..." aria-label="Type your question"><button type="submit" aria-label="Send">➤</button></form>';
+document.body.appendChild(box);
+var msgs=box.querySelector('#chatMsgs'),quick=box.querySelector('.chatQuick'),form=box.querySelector('form'),input=box.querySelector('input'),started=false;
+function add(html,who){var d=document.createElement('div');d.className='msg '+who;d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+var A={
+experience:'Nitish is a <b>Customer Services Specialist</b> at <b>Dell Technologies, Bengaluru</b> (Mar 2026 – Dec 2026) in Procurement/P2P — supplier onboarding, Vendor Master support, PR/PO processing and invoice verification. Before that, at <b>Conduent</b> (May 2025 – Dec 2025), he supported UPS UK &amp; Ireland customers, handling 50–60 calls and ~30 emails a day.',
+skills:'Core skills: Procurement/P2P, Supplier Onboarding, Purchase Order Processing, Invoice Verification, <b>Oracle ERP Cloud (ODW)</b>, <b>SAP Ariba</b>, <b>Salesforce Lightning</b>, Regrello, International Voice &amp; Email Support, and Customer Relationship Management.',
+education:'Nitish holds a <b>BBA in Finance</b> from Marwari College, Ranchi (2019–2022). 🎓',
+location:'Nitish is based in <b>Bengaluru, Karnataka</b>. 📍',
+availability:'Nitish is available as an <b>immediate joiner</b> and open to opportunities in procurement, P2P operations and customer services. ⚡',
+contact:'You can reach Nitish at:<br>✉️ <a href="mailto:singhnitishkumar010@gmail.com">singhnitishkumar010@gmail.com</a><br>✉️ <a href="mailto:contactnitishkumarsingh@gmail.com">contactnitishkumarsingh@gmail.com</a><br>📞 <a href="tel:+919113745563">+91 91137 45563</a><br>💬 <a href="https://wa.me/919113745563" target="_blank" rel="noopener">WhatsApp</a> · 💼 <a href="https://www.linkedin.com/in/nitishkumarsingh010" target="_blank" rel="noopener">LinkedIn</a><br>📸 <a href="https://www.instagram.com/nitishkumrsingh" target="_blank" rel="noopener">Instagram</a> · ▶️ <a href="https://youtube.com/@nitishkumarsingh010" target="_blank" rel="noopener">YouTube</a>',
+resume:'Nitish\'s updated resume PDF is not uploaded to this site yet. Please email <a href="mailto:singhnitishkumar010@gmail.com">singhnitishkumar010@gmail.com</a> or message on <a href="https://wa.me/919113745563" target="_blank" rel="noopener">WhatsApp</a> and he will share it right away. 📄',
+hi:'Hello! 👋 Ask me about Nitish\'s experience, skills, education, availability or contact details.'};
+function answer(q){q=q.toLowerCase();
+if(/resume|cv|download/.test(q))return A.resume;
+if(/contact|email|phone|call|whatsapp|linkedin|instagram|youtube|reach/.test(q))return A.contact;
+if(/skill|tool|oracle|sap|ariba|salesforce|regrello/.test(q))return A.skills;
+if(/educat|degree|bba|college|study/.test(q))return A.education;
+if(/where|location|city|based|bengaluru|bangalore/.test(q))return A.location;
+if(/availab|join|notice|hire|opportunit|job/.test(q))return A.availability;
+if(/experience|dell|conduent|work|procurement|p2p|supplier|invoice|purchase/.test(q))return A.experience;
+if(/^(hi|hello|hey)/.test(q))return A.hi;
+return 'Great question! I can help with Nitish\'s <b>experience</b>, <b>skills</b>, <b>education</b>, <b>location</b>, <b>availability</b>, <b>resume</b> and <b>contact</b> details. Try one of the quick buttons below 👇';}
+[['💼 Experience','experience'],['🛠️ Skills','skills'],['🎓 Education','education'],['⚡ Availability','availability'],['📄 Resume','resume'],['📞 Contact','contact']].forEach(function(p){var b=document.createElement('button');b.type='button';b.textContent=p[0];b.onclick=function(){add(p[0],'me');setTimeout(function(){add(A[p[1]],'bot');},350);};quick.appendChild(b);});
+form.addEventListener('submit',function(e){e.preventDefault();var v=input.value.trim();if(!v)return;add(v.replace(/</g,'&lt;'),'me');input.value='';setTimeout(function(){add(answer(v),'bot');},400);});
+function toggle(open){box.classList.toggle('open',open);fab.textContent=open?'✕':'💬';if(open&&!started){started=true;add("Hi, I'm Nitish's assistant. How can I help you? 😊",'bot');}if(open)input.focus();}
+fab.onclick=function(){toggle(!box.classList.contains('open'));};
+box.querySelector('.chatHead button').onclick=function(){toggle(false);};
+})();
+</script>
 </body>
 </html>
